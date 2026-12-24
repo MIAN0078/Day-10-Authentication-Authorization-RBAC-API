@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: day10-auth-rbac-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: day10_auth_rbac
+      POSTGRES_USER: day10
+      POSTGRES_PASSWORD: day10_dev_only
+    ports:
+      - '55440:5432'
+    volumes:
+      - day10_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U day10 -d day10_auth_rbac']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  day10_postgres_data:
